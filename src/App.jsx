@@ -36,7 +36,6 @@ export default function App() {
     );
   };
 
-  // Cálculo dinámico con tope máximo estricto de 7 semanas
   const currentTypeObj = PROJECT_TYPES.find((t) => t.id === projectType) || PROJECT_TYPES[0];
   const currentScaleObj = SCALE_OPTIONS.find((s) => s.id === userScale) || SCALE_OPTIONS[1];
   const modulesWeeks = selectedModules.reduce((acc, modId) => {
@@ -57,7 +56,6 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Al presionar "Solicitar Cotización Formal de este Diseño", lleva al formulario
   const handleSendBlueprintToForm = () => {
     const moduleNames = selectedModules
       .map((id) => MODULES_LIST.find((m) => m.id === id)?.name)
@@ -80,7 +78,6 @@ export default function App() {
     }
   };
 
-  // Construye la URL hacia WhatsApp +51 900430554 con todos los datos llenados + requerimiento
   const buildWhatsAppUrl = () => {
     const moduleNames = selectedModules
       .map((id) => MODULES_LIST.find((m) => m.id === id)?.name)

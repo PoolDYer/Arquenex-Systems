@@ -1,17 +1,6 @@
 /**
  * ============================================================================
- * ARQUENEX SYSTEMS - GENERADOR DE ARQUITECTURA MODULAR & AUTO-PUSH A GITHUB
- * ============================================================================
- * Este script crea automáticamente la estructura profesional de carpetas y
- * módulos (Vite + React + Tailwind CSS + Vercel Config) y ejecuta los comandos
- * de Git para subir el proyecto a:
- * https://github.com/PoolDYer/Arquenex-Systems.git
- *
- * INSTRUCCIONES DE USO EN TU COMPUTADORA:
- * 1. Crea una carpeta vacía llamada "Arquenex-Systems" y entra en ella.
- * 2. Guarda este archivo dentro de la carpeta como: setup_and_push.mjs
- * 3. Abre tu terminal en esa carpeta y ejecuta:
- *    node setup_and_push.mjs
+ * ARQUENEX SYSTEMS - GENERADOR MODULAR CON FAVICON OFICIAL INCLUIDO
  * ============================================================================
  */
 
@@ -21,9 +10,10 @@ import { execSync } from 'child_process';
 
 const REPO_URL = 'https://github.com/PoolDYer/Arquenex-Systems.git';
 
-// Mapa completo de archivos y módulos del proyecto
+// SVG oficial convertido a Data URI para favicon de alta fidelidad en la pestaña del navegador
+const FAVICON_SVG_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 110' fill='none'%3E%3Cpath d='M52 10 L68 10 L108 98 L91 98 L60 28 L29 98 L12 98 Z' fill='%2300F0FF'/%3E%3Cpath d='M18 85 L52 64 L68 71 L104 24 L82 68 L66 61 L30 92 Z' fill='%230052FF'/%3E%3C/svg%3E";
+
 const files = {
-  // 1. CONFIGURACIÓN DEL PROYECTO Y VERCEL
   'package.json': JSON.stringify(
     {
       name: 'arquenex-systems-web',
@@ -109,6 +99,8 @@ dist-ssr
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arquenex Systems | Ingeniería de Software & Arquitectura Empresarial</title>
     <meta name="description" content="En Arquenex Systems transformamos sus procesos en ventaja competitiva mediante software y plataformas web a medida, diseñadas exclusivamente para la rentabilidad, seguridad y escalabilidad de su empresa." />
+    <!-- Favicon Oficial Arquenex -->
+    <link rel="icon" type="image/svg+xml" href="${FAVICON_SVG_URI}" />
   </head>
   <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-[#0066FF] selection:text-white">
     <div id="root"></div>
@@ -117,7 +109,6 @@ dist-ssr
 </html>
 `,
 
-  // 2. PUNTO DE ENTRADA Y ESTILOS GLOBALES
   'src/index.css': `@tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -141,7 +132,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 );
 `,
 
-  // 3. MÓDULO DE DATOS Y CONSTANTES (src/data/arquenexData.js)
   'src/data/arquenexData.js': `import { Globe, Smartphone, BarChart3, Cloud } from 'lucide-react';
 
 export const WHATSAPP_NUMBER = '51900430554';
@@ -321,7 +311,6 @@ export const TECH_STACK = [
 ];
 `,
 
-  // 4. COMPONENTE LOGOTIPO OFICIAL (src/components/ArquenexLogo.jsx)
   'src/components/ArquenexLogo.jsx': `import React from 'react';
 
 export default function ArquenexLogo({ className = "h-10", showText = true }) {
@@ -372,7 +361,6 @@ export default function ArquenexLogo({ className = "h-10", showText = true }) {
 }
 `,
 
-  // 5. COMPONENTE NAVBAR (src/components/Navbar.jsx)
   'src/components/Navbar.jsx': `import React, { useState } from 'react';
 import { Sliders, ArrowRight, Menu, X } from 'lucide-react';
 import ArquenexLogo from './ArquenexLogo';
@@ -451,7 +439,6 @@ export default function Navbar({ scrollToSection }) {
 }
 `,
 
-  // 6. COMPONENTE HERO & TELEMETRY MONITOR (src/components/HeroSection.jsx)
   'src/components/HeroSection.jsx': `import React, { useState, useEffect } from 'react';
 import { Cpu, ChevronRight, Activity } from 'lucide-react';
 import { NODES_DATA } from '../data/arquenexData';
@@ -638,7 +625,6 @@ export default function HeroSection({ scrollToSection }) {
 }
 `,
 
-  // 7. COMPONENTE CATÁLOGO DE SOLUCIONES (src/components/SolutionsSection.jsx)
   'src/components/SolutionsSection.jsx': `import React, { useState } from 'react';
 import { ChevronRight, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SOLUTIONS_CATALOG } from '../data/arquenexData';
@@ -768,7 +754,6 @@ export default function SolutionsSection({ scrollToSection }) {
 }
 `,
 
-  // 8. COMPONENTE SIMULADOR Y COTIZADOR B2B (src/components/EstimatorSection.jsx)
   'src/components/EstimatorSection.jsx': `import React from 'react';
 import { Sliders, Check, Boxes, Clock, ArrowRight } from 'lucide-react';
 import { PROJECT_TYPES, MODULES_LIST, SCALE_OPTIONS } from '../data/arquenexData';
@@ -980,7 +965,6 @@ export default function EstimatorSection({
 }
 `,
 
-  // 9. COMPONENTE METODOLOGÍA (src/components/MethodologySection.jsx)
   'src/components/MethodologySection.jsx': `import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { METHODOLOGY_STEPS } from '../data/arquenexData';
@@ -1051,7 +1035,6 @@ export default function MethodologySection() {
 }
 `,
 
-  // 10. COMPONENTE STACK TECNOLÓGICO (src/components/TechStackSection.jsx)
   'src/components/TechStackSection.jsx': `import React, { useState } from 'react';
 import { TECH_STACK } from '../data/arquenexData';
 
@@ -1116,7 +1099,6 @@ export default function TechStackSection() {
 }
 `,
 
-  // 11. COMPONENTE CONTACTO & FORMULARIO WHATSAPP (src/components/ContactSection.jsx)
   'src/components/ContactSection.jsx': `import React from 'react';
 import { Phone, Mail, MapPin, ShieldCheck, CheckCircle2, ExternalLink, X, Send } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../data/arquenexData';
@@ -1356,7 +1338,6 @@ export default function ContactSection({
 }
 `,
 
-  // 12. COMPONENTE FOOTER (src/components/Footer.jsx)
   'src/components/Footer.jsx': `import React from 'react';
 import { Phone } from 'lucide-react';
 import ArquenexLogo from './ArquenexLogo';
@@ -1391,7 +1372,6 @@ export default function Footer() {
 }
 `,
 
-  // 13. ORQUESTADOR PRINCIPAL DE LA APLICACIÓN (src/App.jsx)
   'src/App.jsx': `import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -1430,7 +1410,6 @@ export default function App() {
     );
   };
 
-  // Cálculo dinámico con tope máximo estricto de 7 semanas
   const currentTypeObj = PROJECT_TYPES.find((t) => t.id === projectType) || PROJECT_TYPES[0];
   const currentScaleObj = SCALE_OPTIONS.find((s) => s.id === userScale) || SCALE_OPTIONS[1];
   const modulesWeeks = selectedModules.reduce((acc, modId) => {
@@ -1451,7 +1430,6 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Al presionar "Solicitar Cotización Formal de este Diseño", lleva al formulario
   const handleSendBlueprintToForm = () => {
     const moduleNames = selectedModules
       .map((id) => MODULES_LIST.find((m) => m.id === id)?.name)
@@ -1474,7 +1452,6 @@ export default function App() {
     }
   };
 
-  // Construye la URL hacia WhatsApp +51 900430554 con todos los datos llenados + requerimiento
   const buildWhatsAppUrl = () => {
     const moduleNames = selectedModules
       .map((id) => MODULES_LIST.find((m) => m.id === id)?.name)
@@ -1556,41 +1533,24 @@ export default function App() {
 `
 };
 
-// ============================================================================
-// EJECUCIÓN DEL GENERADOR Y COMANDOS GIT
-// ============================================================================
-console.log('🚀 Creando estructura modular de Arquenex Systems para Vercel...');
+console.log('🚀 Actualizando archivos modulares y configurando Favicon oficial...');
 
 for (const [filePath, content] of Object.entries(files)) {
   const fullPath = path.join(process.cwd(), filePath);
   fs.mkdirSync(path.dirname(fullPath), { recursive: true });
   fs.writeFileSync(fullPath, content.trimStart(), 'utf8');
-  console.log(`✅ Módulo creado: ${filePath}`);
+  console.log(`✅ Archivo actualizado: ${filePath}`);
 }
 
 try {
-  console.log('\n📦 Inicializando Git y subiendo a GitHub...');
-  execSync('git init', { stdio: 'inherit' });
+  console.log('\n📦 Actualizando repositorio en Git y enviando cambios...');
   execSync('git add .', { stdio: 'inherit' });
-  execSync('git commit -m "feat: Arquitectura modular Arquenex Systems lista para Vercel"', { stdio: 'inherit' });
-  execSync('git branch -M main', { stdio: 'inherit' });
-
-  try {
-    execSync('git remote remove origin', { stdio: 'ignore' });
-  } catch (e) {
-    // Si no existía origin previo, continúa normalmente
-  }
-
-  execSync(`git remote add origin ${REPO_URL}`, { stdio: 'inherit' });
-  execSync('git push -u origin main', { stdio: 'inherit' });
-
-  console.log('\n🎉 ¡PROYECTO SUBIDO EXITOSAMENTE A GITHUB!');
-  console.log(`🔗 Repositorio: ${REPO_URL}`);
-  console.log('🌐 Ahora solo entra a https://vercel.com/new e importa el repositorio "Arquenex-Systems".');
+  execSync('git commit -m "fix: agregar favicon oficial de Arquenex Systems en index.html"', { stdio: 'inherit' });
+  execSync('git push origin main', { stdio: 'inherit' });
+  console.log('\n🎉 ¡CAMBIOS SUBIDOS CORRECTAMENTE A GITHUB CON SU LOGO DE PESTAÑA!');
 } catch (error) {
-  console.error('\n⚠️ Los archivos modulares ya fueron creados, pero ocurrió un detalle al hacer push automático (verifica haber iniciado sesión en Git).');
-  console.log('Puedes ejecutar manualmente:');
-  console.log(`  git remote add origin ${REPO_URL}`);
-  console.log('  git branch -M main');
-  console.log('  git push -u origin main');
+  console.log('\nℹ️ Archivos actualizados localmente. Para actualizar Git ejecuta manualmente:');
+  console.log('  git add .');
+  console.log('  git commit -m "fix: agregar favicon oficial"');
+  console.log('  git push origin main');
 }
