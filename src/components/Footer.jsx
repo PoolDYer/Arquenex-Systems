@@ -21,6 +21,9 @@ export default function Footer() {
           </a>
           <span>contacto@arquenexsystems.com</span>
           <span>Ayacucho, Perú</span>
+          <a href="/privacidad-whatsapp" className="transition hover:text-[#00F0FF]">
+            Privacidad de WhatsApp
+          </a>
         </div>
 
         <p className="text-xs text-slate-400 text-center md:text-right">
