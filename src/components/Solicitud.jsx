@@ -76,7 +76,7 @@ export default function Solicitud(){
   return <div className="sol">
     <header><a href="/" aria-label="Arquenex Systems"><ArquenexLogo/></a><a href="/">Volver al inicio</a></header>
     <main>
-    {id?<section className="success"><CheckCircle2 size={52}/><h1>Solicitud recibida</h1><p>Guarda este código para consultar tu proyecto de {tipos[tipo]}.</p><strong>{id}</strong><p>Revisaremos el alcance para preparar tu presupuesto y contactarte por WhatsApp.</p><a href="/cotizar">Crear otra solicitud →</a></section>:
+    {id?<section className="success"><CheckCircle2 size={52}/><h1>Solicitud recibida</h1><p>Guarda este código para consultar tu proyecto de {tipos[tipo]}.</p><strong>{id}</strong><p>Si llegaste desde el asistente de WhatsApp, envía el código en ese chat. Mantenlo en privado. Permite consultar la solicitud y descargar el PDF con tus datos durante 30 días.</p><a href="/cotizar">Crear otra solicitud →</a></section>:
     <form onSubmit={submit} noValidate>
       <div className="eyebrow">{step?tipos[tipo]:'Cotización personalizada'} {step>0&&<span>Paso {step} de 6</span>}</div>
       {step>0&&<div className="meter">{[1,2,3,4,5,6].map(n=><i key={n} className={n<=step?'lit':''}/>)}</div>}
@@ -107,6 +107,7 @@ export default function Solicitud(){
           <button type="button" disabled={busy} onClick={()=>go(i+1)}><Pencil size={15}/> Editar</button>
           <h2>{p.title}</h2>{p.fields.filter(f=>datos[f.id]?.length).map(f=><div key={f.id}><small>{f.label}</small><div>{f.many?datos[f.id].join(', '):datos[f.id]}</div></div>)}
         </section>)}
+        <p className="mb-5">Guarda tu código en privado. Quien lo tenga podrá consultar la solicitud y descargar la proforma con tus datos de contacto y respuestas desde el asistente durante 30 días.</p>
         <label><input type="checkbox" checked={consent} disabled={busy} onChange={e=>{accept(e.target.checked);fail('')}}/>
         <span>Acepto la <a href="/privacidad-whatsapp" target="_blank" rel="noreferrer">política de privacidad</a> y autorizo el uso de estos datos para preparar mi cotización y contactarme por WhatsApp.</span></label>
         <input type="text" hidden ref={trap} autoComplete="off" tabIndex={-1}/>
