@@ -86,8 +86,12 @@ export function pages(t,a){
  t==='ia'&&q('conversaciones','Conversaciones al día','1 a 25|26 a 50|51 a 100|101 a 500|Más de 500|Por definir'),
  t==='ia'&&opt('mensajes','Mensajes por conversación','number'),
  t==='ia'&&opt('asesores','Asesores humanos','number'),
- ['ia','automatizacion'].includes(t)?q('continuo','¿Debe funcionar las 24 horas?',si):q('simultaneos','Personas conectadas al mismo tiempo en hora punta',scale),
+ ['ia','automatizacion'].includes(t)&&q('continuo','¿Debe funcionar las 24 horas?',si),
  q('servidor','¿Dónde funcionará?','Necesito alojamiento en la nube|Servidor propio|Equipo local|Por definir'),
+ a.servidor==='Necesito alojamiento en la nube'&&q('simultaneos',
+   t==='ia'?'Conversaciones simultáneas en hora punta':
+   t==='automatizacion'?'Tareas simultáneas en hora punta':
+   'Personas conectadas al mismo tiempo en hora punta',scale),
  !a.sistema&&opt('existente','Sistema actual e integraciones necesarias'),
  q('migrar','¿Hay información que migrar?',si),a.migrar==='Sí'&&q('origen','¿Qué datos, en qué formato y cuántos?')),
  page('Entrega y contacto',q('plazo','¿Para cuándo lo necesitas?','Lo antes posible|En un mes|En 1 a 3 meses|Más adelante|Por definir'),
