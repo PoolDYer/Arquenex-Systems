@@ -1,0 +1,39 @@
+.sol{min-height:100vh;background:radial-gradient(ellipse at 75% 0,#102b50 0,transparent 52%),#090f1b;color:#edf5ff}
+.sol header,.sol footer,.sol .eyebrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sol header{max-width:1200px;margin:auto;padding:24px 5%;border-bottom:1px solid #223249;font-size:14px}
+.sol main{max-width:900px;margin:auto;padding:clamp(28px,6vw,76px) 5%}
+.sol h1{font-size:clamp(29px,4vw,45px);letter-spacing:-.04em;line-height:1.12;font-weight:750;margin:16px 0;outline:none}
+.sol .eyebrow,.sol a,.sol .areas svg,.sol .success svg{color:#57e8fd}
+.sol .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.sol .eyebrow span{white-space:nowrap}
+.sol p,.sol .areas span,.sol label{color:#adbed3;line-height:1.6}
+.sol .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.sol .areas button,.sol .review,.sol .success{background:#101d30d9;border:1px solid #2a405d;border-radius:18px;text-align:left;padding:24px}
+.sol .areas b,.sol h2{display:block;font-size:20px;font-weight:650;margin:20px 0 4px}
+.sol .areas span,.sol label{font-size:14px}
+.sol .meter{display:flex;gap:5px;margin:18px 0 32px}
+.sol .meter i{height:4px;border-radius:4px;background:#273953;flex:1}
+.sol .meter i.lit{background:linear-gradient(90deg,#147eff,#00ebff)}
+.sol fieldset{margin:28px 0;min-width:0}
+.sol legend{margin-bottom:10px;font-weight:600}
+.sol small{font-size:13px;color:#94b1ca;font-weight:400}
+.sol .choices,.sol label{display:flex;gap:9px}
+.sol .choices{flex-wrap:wrap}
+.sol .choices button,.sol footer button,.sol .review button{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border:1px solid #334864;background:#112037;border-radius:11px;font-size:15px}
+.sol .choices button[aria-pressed=true],.sol .areas button:hover,.sol .choices button:hover{background:#0e3047;border-color:#45d7fe;color:#8aefff}
+.sol input:not([type=checkbox]),.sol textarea{width:100%;border-radius:10px;padding:13px 16px;background:#101b2d;border:1px solid #364a68;color:white}
+.sol textarea{min-height:130px}
+.sol :focus-visible{outline:2px solid #30e1fc;outline-offset:3px}
+.sol input[type=checkbox]{width:20px;height:20px;flex-shrink:0;accent-color:#0284ff}
+.sol footer{border-top:1px solid #243653;padding-top:22px;margin-top:30px}
+.sol footer .next{background:#1261db;color:white;font-weight:650}
+.sol button:disabled{opacity:.6}
+.sol .review{margin:20px 0;overflow-wrap:anywhere}
+.sol .review button{float:right;font-size:13px;padding:7px}
+.sol .review>div{margin-top:13px}
+.sol h2{margin:0}
+.sol p[role=alert]{color:#ffb19d;margin-top:10px}
+.sol .success strong{display:block;color:#79eafc;margin:20px 0}
+.sol .success a,.sol .clear{display:inline-block;margin-top:24px;text-decoration:underline}
+.sol .clear{color:#9aafc9;font-size:13px}
+@media(max-width:620px){.sol .areas{grid-template-columns:1fr}.sol .areas button{padding:16px}.sol .areas b{margin-top:8px}.sol header>a:last-child{max-width:65px}.sol .review{padding:15px}.sol footer button{padding:10px}}

@@ -38,7 +38,7 @@ export default function HeroSection({ scrollToSection }) {
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
             <button
-              onClick={() => scrollToSection('cotizador')}
+              onClick={() => window.location.assign('/cotizar')}
               className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl text-base font-bold text-white bg-gradient-to-r from-[#0066FF] to-[#00C2FF] hover:from-[#0052CC] hover:to-[#00F0FF] shadow-[0_0_30px_rgba(0,102,255,0.45)] transition-all cursor-pointer"
             >
               <Cpu className="w-5 h-5" />

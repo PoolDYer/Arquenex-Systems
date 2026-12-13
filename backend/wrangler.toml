@@ -1,0 +1,9 @@
+name = "arquenex-solicitudes"
+main = "solicitudes.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+preview_urls = false
+[[d1_databases]]
+binding = "DB"
+database_name = "buzon-whatsapp"
+database_id = "ef36e473-842d-47c5-81b4-6f783aab53b6"
